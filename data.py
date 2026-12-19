@@ -1,10 +1,7 @@
-"""Load the campus gym dataset (OpenML #43752)."""
-from pathlib import Path
+#download dataset from openml and place in an appropriate path before running this code!!
 
+from scipy.io import arff
 import pandas as pd
-from sklearn.datasets import fetch_openml
-
-CACHE = Path("data/campus_gym.csv")
 
 TARGET = "number_people"
 FEATURES = [
@@ -20,11 +17,10 @@ FEATURES = [
 
 
 def load_data():
-    # Download once, then reuse the saved copy.
-    if not CACHE.exists():
-        frame = fetch_openml(data_id=43752, as_frame=True).frame
-        frame.to_csv(CACHE, index=False)
+    arff_file = arff.loadarff("INSERT PATH HERE") #insert dataset path here
+    df = pd.DataFrame(arff_file[0])
 
-    df = pd.read_csv(CACHE)
+    df.columns = [c.strip().lower() for c in df.columns]
+    df = df.dropna(subset=[TARGET])  # skip rows with no head-count
     df["date"] = pd.to_datetime(df["date"], utc=True)
     return df.sort_values("date").reset_index(drop=True)

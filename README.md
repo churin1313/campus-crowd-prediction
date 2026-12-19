@@ -27,3 +27,7 @@ python predict.py "2026-02-03 17:30" 55  # date/time, temperature
 ## Use your own data
 
 Download the dataset from OpenML, then run `python train.py`.
+
+## Predict user's input
+
+Input a date/time in the commandline for the predict.py module and check crowd predictions.

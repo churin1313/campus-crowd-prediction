@@ -1,9 +1,10 @@
-#download dataset from openml and place in an appropriate path before running this code!!
+#download dataset from open and place in the appropriate path
 
 from scipy.io import arff
 import pandas as pd
 
 TARGET = "number_people"
+
 FEATURES = [
     "hour",
     "day_of_week",
@@ -17,10 +18,14 @@ FEATURES = [
 
 
 def load_data():
-    arff_file = arff.loadarff("INSERT PATH HERE") #insert dataset path here
+    # load dataset from the specified path
+    arff_file = arff.loadarff("data/crowd_dataset.arff")
     df = pd.DataFrame(arff_file[0])
 
+    #preprocessingggg
     df.columns = [c.strip().lower() for c in df.columns]
-    df = df.dropna(subset=[TARGET])  # skip rows with no head-count
+    df = df.dropna(subset=[TARGET])
     df["date"] = pd.to_datetime(df["date"], utc=True)
-    return df.sort_values("date").reset_index(drop=True)
+    df = df.sort_values("date").reset_index(drop=True)
+
+    return df

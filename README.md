@@ -17,7 +17,7 @@ python predict.py "2026-02-03 17:30" 55  # date/time, temperature
 | File | What it does |
 |---|---|
 | `data.py` | Downloads and loads the dataset, lists the feature columns |
-| `train.py` | Trains 3 models, prints their error, saves the best one and a plot |
+| `train.py` | Trains RandomForest Model and a plot |
 | `predict.py` | Loads the saved model and predicts one moment as Low / Medium / High |
 
 ## Features
@@ -26,4 +26,4 @@ python predict.py "2026-02-03 17:30" 55  # date/time, temperature
 
 ## Use your own data
 
-Make a CSV at `data/campus_gym.csv` with a `date` column, a `number_people` column and the feature columns above, then run `python train.py`.
+Download the dataset from OpenML, then run `python train.py`.
